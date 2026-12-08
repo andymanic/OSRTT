@@ -131,5 +131,8 @@
     <Setting Name="customFPSLimits" Type="System.String" Scope="User">
       <Value Profile="(Default)">2000, 1000, 720, 610, 540, 500, 480, 360, 240, 170, 165, 144, 120, 100, 75, 60</Value>
     </Setting>
+    <Setting Name="extraFiltering" Type="System.Boolean" Scope="User">
+      <Value Profile="(Default)">False</Value>
+    </Setting>
   </Settings>
 </SettingsFile>

@@ -5,6 +5,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using MathNet.Numerics.Interpolation;
+using static OSRTT_Launcher.SmoothData;
 
 namespace OSRTT_Launcher
 {
@@ -358,7 +359,7 @@ namespace OSRTT_Launcher
             return startDelay;
         }
 
-        public int[] smoothData(int[] samples, int period)
+        /*public int[] smoothData(int[] samples, int period)
         {
             int[] buffer = new int[period];
             int[] averagedSamples = new int[samples.Length];
@@ -375,7 +376,7 @@ namespace OSRTT_Launcher
                 current_index = (current_index + 1) % period;
             }
             return averagedSamples.Skip(period).ToArray();
-        }
+        }*/
 
         public class CulledSamples
         {
@@ -548,7 +549,19 @@ namespace OSRTT_Launcher
                     period = Properties.Settings.Default.movingAverageSize;
                 }
                 Console.WriteLine("Moving Average Window Size: " + period);
-                samples = smoothData(samples, period); //Moving average spoils the first 10 samples so currently removing them.
+                if (Properties.Settings.Default.extraFiltering)
+                {
+                    //Standard + Median Filter + Zero Phase
+                    //samples = smoothData(samples, period);
+                    //if (ops.hampel) smoothedSamples = ApplyHampelFilter(smoothedSamples, 100);
+                    samples = ApplyMedianFilter(samples, period);
+                    samples = ApplyZeroPhaseMovingAverage(samples, period);
+                    //if (ops.bilateral) smoothedSamples = ApplyBilateralFilter1D(smoothedSamples, 100);
+                }
+                else
+                {
+                    samples = smoothData(samples, period); //Moving average spoils the first 10 samples so currently removing them.
+                }
 
                 List<int> fullSmoothedLine = new List<int> { StartingRGB, EndRGB, TimeTaken, SampleCount };
                 fullSmoothedLine.AddRange(samples);
@@ -1709,11 +1722,11 @@ namespace OSRTT_Launcher
                         period = Properties.Settings.Default.movingAverageSize;
                     }
                     int[] smoothedSamples = samples; 
-                    if (ops.standard) smoothedSamples = SmoothData.smoothData(smoothedSamples, period);
-                    if (ops.hampel) smoothedSamples = SmoothData.ApplyHampelFilter(smoothedSamples, 100);
-                    if (ops.median) smoothedSamples = SmoothData.ApplyMedianFilter(smoothedSamples, 100);
-                    if (ops.zeroPhase) smoothedSamples = SmoothData.ApplyZeroPhaseMovingAverage(smoothedSamples, 100);
-                    if (ops.bilateral) smoothedSamples = SmoothData.ApplyBilateralFilter1D(smoothedSamples, 100);
+                    if (ops.standard) smoothedSamples = smoothData(smoothedSamples, period);
+                    if (ops.hampel) smoothedSamples = ApplyHampelFilter(smoothedSamples, 100);
+                    if (ops.median) smoothedSamples = ApplyMedianFilter(smoothedSamples, 100);
+                    if (ops.zeroPhase) smoothedSamples = ApplyZeroPhaseMovingAverage(smoothedSamples, 100);
+                    if (ops.bilateral) smoothedSamples = ApplyBilateralFilter1D(smoothedSamples, 100);
 
                     rawResultData d = new rawResultData
                     {
@@ -1793,8 +1806,8 @@ namespace OSRTT_Launcher
                                     int endAvg = 0;
                                     int delta = 1000;
                                     int numOfSamples = 250;
-                                    ProcessData pd = new ProcessData();
-                                    List<int> smoothedSamples = pd.smoothData(item.Samples.ToArray(), processed.offset).ToList();
+                                    //ProcessData pd = new ProcessData();
+                                    List<int> smoothedSamples = smoothData(item.Samples.ToArray(), processed.offset).ToList();
                                     for (int i = processed.initEndIndex; i < processed.initEndIndex + numOfSamples; i++)
                                     {
                                         startAvg += smoothedSamples[i];

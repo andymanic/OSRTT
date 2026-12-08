@@ -231,7 +231,7 @@ namespace OSRTT_Launcher
         }
 
 
-        // 1D bilateral filter
+        // 1D bilateral filter - not useful
         public static int[] ApplyBilateralFilter1D(int[] input, int windowRadius = 3, double spatialSigma = 2.0, double rangeSigma = 10.0)
         {
             int[] output = new int[input.Length];

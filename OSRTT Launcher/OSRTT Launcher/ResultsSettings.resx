@@ -117,6 +117,17 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
+  <data name="label20.Text" xml:space="preserve">
+    <value>If you'd like to configure the raw data
+settings externally, you can do that here!
+
+The "Extra Filtering" setting replaces the 
+standard moving average filtering with a 
+median filter, then a zero delay moving 
+average which can help with noisy displays. 
+This is not recommended as it hasn't been 
+thoroughly tested yet, so use at your caution.</value>
+  </data>
   <data name="label25.Text" xml:space="preserve">
     <value>Why not recommended, you can change
 what tolerances to use for the heatmaps.

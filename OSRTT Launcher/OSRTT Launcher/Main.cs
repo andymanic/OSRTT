@@ -33,7 +33,7 @@ namespace OSRTT_Launcher
         private double ProDLFW = 1.7;
         private double ExpertDLFW = 1.0;
         public int boardType = -1;
-        private string softwareVersion = "4.90";
+        private string softwareVersion = "4.91";
 
         public static System.IO.Ports.SerialPort port;
         delegate void SetTextCallback(string text);

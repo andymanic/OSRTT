@@ -538,5 +538,17 @@ namespace OSRTT_Launcher.Properties {
                 this["customFPSLimits"] = value;
             }
         }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("False")]
+        public bool extraFiltering {
+            get {
+                return ((bool)(this["extraFiltering"]));
+            }
+            set {
+                this["extraFiltering"] = value;
+            }
+        }
     }
 }

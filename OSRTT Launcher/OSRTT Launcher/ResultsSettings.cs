@@ -38,6 +38,7 @@ namespace OSRTT_Launcher
             initTextColour();
             initDenoiseSelect();
             initFlickerSelect();
+            initExtraFilteringSelect();
             initDateSelect();
             initAutoSavePNGSelect();
             initMASize();
@@ -356,6 +357,20 @@ namespace OSRTT_Launcher
             else
             {
                 flickerSelect.SelectedIndex = 1;
+            }
+        }
+        private void initExtraFilteringSelect()
+        {
+            extraFilteringSelect.Items.Clear();
+            extraFilteringSelect.Items.Add("Disabled");
+            extraFilteringSelect.Items.Add("Enabled");
+            if (!Properties.Settings.Default.extraFiltering)
+            {
+                extraFilteringSelect.SelectedIndex = 0;
+            }
+            else
+            {
+                extraFilteringSelect.SelectedIndex = 1;
             }
         }
         private void initDateSelect()
@@ -1165,6 +1180,28 @@ namespace OSRTT_Launcher
         private void fpsLimitBox_TextChanged(object sender, EventArgs e)
         {
 
+        }
+
+        private void extraFilteringSelect_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            var ctrl = sender as ComboBox;
+            if (ctrl.Focused)
+            {
+                if (saveThread == null || !saveThread.IsAlive)
+                {
+                    saveThread = new Thread(new ThreadStart(this.SavingLabel));
+                    saveThread.Start();
+                }
+                if (ctrl.SelectedIndex == 0)
+                {
+                    Properties.Settings.Default.extraFiltering = false;
+                }
+                else
+                {
+                    Properties.Settings.Default.extraFiltering = true;
+                }
+                Properties.Settings.Default.Save();
+            }
         }
     }
 
